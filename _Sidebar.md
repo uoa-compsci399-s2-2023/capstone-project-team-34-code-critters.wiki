@@ -1,6 +1,6 @@
-Insect Identification Wiki
-- Homepage
+## Insect Identification Wiki
 ### General
+- [Homepage]
 - [Architecture]
 - [[Compilation Instructions]]
 ### Backend
