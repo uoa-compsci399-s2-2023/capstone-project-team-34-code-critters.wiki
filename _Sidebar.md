@@ -1,10 +1,10 @@
 Insect Identification Wiki
 - Homepage
-- General
-  - [Architecture]
-  - [[Compilation Instructions]]
-- Backend
-  - [Adding a new Model](https://github.com/uoa-compsci399-s2-2023/capstone-project-team-34-code-critters/wiki/Model-Documentation#adding-a-model)
-    - [labels.txt spec](https://github.com/uoa-compsci399-s2-2023/capstone-project-team-34-code-critters/wiki/Model-Documentation#labelstxt)
-    - [preprocess.py spec](https://github.com/uoa-compsci399-s2-2023/capstone-project-team-34-code-critters/wiki/Model-Documentation#preprocesspy)
-- Frontend
+### General
+- [Architecture]
+- [[Compilation Instructions]]
+### Backend
+- [Adding a new Model](https://github.com/uoa-compsci399-s2-2023/capstone-project-team-34-code-critters/wiki/Model-Documentation#adding-a-model)
+  - [labels.txt spec](https://github.com/uoa-compsci399-s2-2023/capstone-project-team-34-code-critters/wiki/Model-Documentation#labelstxt)
+  - [preprocess.py spec](https://github.com/uoa-compsci399-s2-2023/capstone-project-team-34-code-critters/wiki/Model-Documentation#preprocesspy)
+### Frontend
