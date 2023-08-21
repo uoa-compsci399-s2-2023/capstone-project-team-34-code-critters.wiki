@@ -1,7 +1,7 @@
 ## Insect Identification Wiki
 ### General
 - [Homepage](https://github.com/uoa-compsci399-s2-2023/capstone-project-team-34-code-critters/wiki)
-- [Architecture]
+- [Architecture](https://github.com/uoa-compsci399-s2-2023/capstone-project-team-34-code-critters/wiki/Software-Architecture)
 - [[Compilation Instructions]]
 ### Backend
 - [Adding a new Model](https://github.com/uoa-compsci399-s2-2023/capstone-project-team-34-code-critters/wiki/Model-Documentation#adding-a-model)
