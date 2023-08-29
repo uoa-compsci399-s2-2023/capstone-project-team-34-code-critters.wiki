@@ -12,3 +12,4 @@ Welcome to the capstone-project-team-34-code-critters wiki!
 
 
 ## Frontend
+- Environment variables [[Link](https://github.com/uoa-compsci399-s2-2023/capstone-project-team-34-code-critters/wiki/Frontend-Environment-Variables)]
