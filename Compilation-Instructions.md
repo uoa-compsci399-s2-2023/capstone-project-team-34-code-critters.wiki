@@ -1,4 +1,8 @@
 # Compilation Instructions
+## WARNING
+Do not leave any sensitive information in the backe/library/static folder. 
+All files in the static folder will be distributed along with the application.
+
 ## Windows
 ### Requirements
  - Python 3.11: [Download](https://www.python.org/downloads/) or ```choco install python```
