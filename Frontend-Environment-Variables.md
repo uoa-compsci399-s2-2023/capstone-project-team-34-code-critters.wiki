@@ -7,6 +7,7 @@
 - Disables the Navbar if set to ```true```
 - Default: ```false```
 
+## Firebase
 ```REACT_APP_apiKey```
 - [REQUIRED] Firebase API Key
 - Default: Empty
