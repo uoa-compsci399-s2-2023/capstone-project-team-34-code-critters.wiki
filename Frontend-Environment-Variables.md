@@ -11,26 +11,26 @@
 - [REQUIRED] Firebase API Key
 - Default: Empty
 
-```REACT_APP_authDomain
+```REACT_APP_authDomain```
 - [REQUIRED] Firebase authDomain
 - Default: Empty
 
-```REACT_APP_projectId
+```REACT_APP_projectId```
 - [REQUIRED] Firebase projectId
 - Default: Empty
 
-```REACT_APP_storageBucket
+```REACT_APP_storageBucket```
 - [REQUIRED] Firebase storageBucket
 - Default: Empty
 
-```REACT_APP_messagingSenderId
+```REACT_APP_messagingSenderId```
 - [REQUIRED] Firebase messagingSenderId
 - Default: Empty
 
-```REACT_APP_appId
+```REACT_APP_appId```
 - [REQUIRED] Firebase appId
 - Default: Empty
 
-```REACT_APP_measurementId
+```REACT_APP_measurementId```
 - [REQUIRED] Firebase measurementId
 - Default: Empty
