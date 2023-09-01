@@ -8,7 +8,7 @@
 - Default: ```false```
 
 ## Firebase
-```REACT_APP_apiKey```
+```REACT_APP_APIKEY```
 - [REQUIRED] Firebase API Key
 - Default: Empty
 
