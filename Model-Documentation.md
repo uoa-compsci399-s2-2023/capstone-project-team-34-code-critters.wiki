@@ -7,6 +7,21 @@ The folder should contain the following files in its root directory:
 - `metadata.txt`
 
 Note: The specific model's folder structure can deviate from this structure, but these files must be present in the root directory.
+E.g.
+## Expected Folder Structure
+Each model is expected to have one folder under the ```backend\library\models``` directory.<br>
+Each model folder must have ```model.h5```, ```labels.txt```, ```preprocess.py```
+
+E.g. File structure with a model which meets the bare minimum file spec
+```bash
+└── backend
+    └── library
+        └── models
+            └── EXAMPLE_MODEL_NAME
+                ├── metadata.txt
+                ├── predict.py
+                └── preprocess.py
+```
 
 The requirements and guidelines for each file are as follows:
 
