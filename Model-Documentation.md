@@ -1,46 +1,101 @@
-# Model Documentation
+## Model Formats Specification v2
+Each model should have its own folder named after its model (The folder name is publicly visible).  
+The folder should contain the following files in its root directory:
 
-# Adding a model
-1. Folders
-   - If there isn't a folder for your model in the ```models``` folder detailed below, create one and give it the name of the model
-2. Populate Folder
-   - In your model folder, add the following necessary files as per the spec below: ```model.h5```, ```labels.txt```, ```preprocess.py```
+- `preprocess.py`
+- `predict.py`
+- `metadata.txt`
 
-The model should be automatically picked up.<br>
-You can check by checking if the model name is in the results from the endpoint ```/api//available_models```.
+Note: The specific model's folder structure can deviate from this structure, but these files must be present in the root directory.
 
-## Expected Folder Structure
-Each model is expected to have one folder under the ```backend\library\models``` directory.<br>
-Each model folder must have ```model.h5```, ```labels.txt```, ```preprocess.py```
+The requirements and guidelines for each file are as follows:
 
-E.g.
-```bash
-└── backend
-    └── library
-        └── models
-            ├── EXAMPLE_MODEL_NAME
-            |   ├── model.h5
-            |   ├── labels.txt
-            |   └── preprocess.py
-            └── ANOTHER_EXAMPLE_MODEL_NAME
-                ├── model.h5
-                ├── labels.txt
-                └── preprocess.py
+### preprocess.py
+Each preprocess.py file must contain a function named `preprocess_image` that takes in an image path and returns a preprocessed image for the model.
+
+#### Limitations
+- The function **MUST** not change the image stored at the image path.
+- The function is only expected to handle a single image at a time.  
+- The function is expected to handle image inputs for all of the following image formats [.png, .jpg, .jpeg, .gif]
+- The function is not expected to handle the case where the image path is invalid. 
+    - The backend is expected to only pass valid image paths to the function.
+
+
+##### Example preprocess.py file:
+```python
+def preprocess_image(image_path):
+    # Preprocess image
+    return image
 ```
-# ```labels.txt```
-The ```labels.txt``` file is utilised to label predictions from the model correctly.<br>
-The program expects ```Labels.txt``` to contain one label per line, with the total amount of lines equal to the labels for the ```model.h5```<br>
-e.g.
+
+#### Notes
+The preprocess file does not have to follow most of the guidelines for the predict file.
+- An example is to have the function pass the `image_path` along if the model does not require preprocessing.  
+
+The only hard requirements are as follows:
+- The file must have a function is named `preprocess_image` that takes an `image_path` argument and returns an object.
+- The file must not change the image stored at the image path.
+
+### predict.py
+Each predict.py file must contain a function named `predict` that takes in both a preprocessed image, its root folder path and returns a prediction for the model.
+
+#### Limitations
+- The function is only expected to handle a single image at a time.
+- The function is expected to return a prediction for the image.
+
+##### Example preprocess.py file:
+```python
+from keras.models import load_model
+
+def predict(img, path):
+    model = load_model(f"{path}\model.h5")
+    return model.predict(img)
 ```
-label1
-label2
-label3
+
+#### Notes
+The `predict.py` function requirements are quite loose.  
+The output format is also quite with two paths.
+- [RECOMMENDED] [LOOSE] You supply an `label.txt` file with each label on a newline and a list of predctions.
+    - This requires you to return a prediction with the format
+    [[List of probabilities in label order]]
+- [INTEGRATED] You handle labelling in `predict.py` 
+    - The required format is a sorted list of predictions with the highest probability first.
+    - Format: [probabilityString(20 d.p. or less), label]
+    - Example: 
+    ```
+        [['0.99999999999999999999', 'cat'], ['0.00000000000000000001', 'dog']]
+    ```
+
+### metadata.txt
+The metadata.txt file is a text file that contains information about the model so the backend can handle different models.
+
+#### Limitations
+- The properties are not case sensitive.
+- The properties **ARE** case sensitive.
+
+#### Fields (In Order)
+- Model Format Specification Version
+- Predict.py return type (integration or loose)
+- Model Framework
+
+##### Example preprocess.py file:
+```python
+v2
+integrated
+tensorflow
 ```
-# ```preprocess.py```
-```preprocess.py``` is used to preprocess the images sent to the model.<br>
-## Expectations
-- ```preprocess.py``` is expected to have a function: ```img_preprocess(img_path)```
-- ```img_preprocess(img_path)``` should
-  - import the image from img_path
-  - manipulate the image as necessary (optional)
-  - and finally return a image object which can be passed into keras' ```load_model().predict(img)``` as the ```img``` variabl
+
+#### Field Descriptions
+- Model Format Specification Version\
+The version of the model format specification that the model follows.
+    - The current version is `v2`,
+    - `v1` represents the lack of a specification and is non-functional.
+- Predict.py return type\
+  The type of return that the predict.py file returns.
+    - `integrated` means that the predict.py file handles labelling and returns a formatted prediction.
+    - `loose` means that the predict.py file returns a list of probabilities in label order.
+        - This requires a `label.txt` file to be present in the model folder.
+- Model Framework\
+The framework that the model uses.
+    - Current options: [`tensorflow` and `pytorch`]
+    - This property is not currently used by the backend, but is included for future use.
